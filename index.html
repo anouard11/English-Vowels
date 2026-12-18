@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Vowels: A Journey Across Accents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#04050c',
+                            900: '#080b18',
+                            800: '#0f1428',
+                            700: '#161c36'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #04050c;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        /* Luminous glass cards matching the vortex aesthetic */
+        .vortex-card {
+            background: linear-gradient(145deg, rgba(16, 20, 44, 0.72), rgba(8, 10, 24, 0.85));
+            border: 1px solid rgba(139, 92, 246, 0.18);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .vortex-card:hover {
+            border-color: rgba(56, 189, 248, 0.42);
+            box-shadow: 0 0 28px rgba(124, 58, 237, 0.16), 0 0 12px rgba(56, 189, 248, 0.08);
+        }
+        /* Glow text */
+        .glow-text {
+            background: linear-gradient(95deg, #ffffff 0%, #c4b5fd 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Navigation pills */
+        .nav-pill {
+            transition: all 0.25s ease;
+        }
+        .nav-pill.active {
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 0 14px rgba(124, 58, 237, 0.55);
+        }
+        /* IPA chart dots */
+        .vowel-dot {
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .vowel-dot:hover {
+            transform: translate(-50%, -50%) scale(1.22);
+            border-color: #38bdf8;
+        }
+        .vowel-dot.section-highlight {
+            border-color: #a78bfa;
+            background: rgba(124, 58, 237, 0.35);
+            box-shadow: 0 0 10px rgba(167, 139, 250, 0.65);
+        }
+        .vowel-dot.active {
+            transform: translate(-50%, -50%) scale(1.3);
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            border-color: #ffffff;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
+            z-index: 20;
+        }
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #04050c; }
+        ::-webkit-scrollbar-thumb { background: #2e2559; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+        #vocal-tract-container canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            cursor: grab;
+        }
+        #vocal-tract-container canvas:active {
+            cursor: grabbing;
+        }
+        /* True fixed right-side 3D dock on desktop so it never moves when scrolling */
+        @media (min-width: 1024px) {
+            body {
+                padding-right: 404px;
+            }
+            #persistent-3d-dock {
+                position: fixed;
+                top: 76px;
+                right: 20px;
+                width: 368px;
+                max-height: calc(100vh - 96px);
+                overflow-y: auto;
+                z-index: 40;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-violet-500/40 selection:text-white">
+
+    <!-- Persistent Top Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-obsidian-950/80 backdrop-blur-xl">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-400 flex items-center justify-center font-bold text-white shadow-lg shadow-violet-500/30">ə</span>
+                <span class="font-bold tracking-tight text-white hidden sm:inline">English Vowels</span>
+            </a>
+
+            <!-- Section quick-jump pills -->
+            <nav id="top-nav" class="flex items-center gap-1.5 overflow-x-auto py-1 no-scrollbar">
+                <a href="#s1" data-section="s1" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">1</a>
+                <a href="#s2" data-section="s2" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">2</a>
+                <a href="#s3" data-section="s3" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">3</a>
+                <a href="#s4" data-section="s4" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">4</a>
+                <a href="#s5" data-section="s5" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">5</a>
+                <a href="#s6" data-section="s6" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">6</a>
+                <a href="#s7" data-section="s7" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">7</a>
+                <a href="#s8" data-section="s8" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">8</a>
+                <a href="#s9" data-section="s9" class="nav-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-white/10 text-slate-300 hover:text-white">9</a>
+            </nav>
+
+            <!-- Accent voice selector -->
+            <div class="flex items-center gap-2 shrink-0">
+                <select id="accent-select" class="bg-obsidian-800 border border-white/15 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-400">
+                    <option value="en-GB">RP (en-GB)</option>
+                    <option value="en-US" selected>GA (en-US)</option>
+                    <option value="en-AU">AUS (en-AU)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Luminous Vortex Hero Section -->
+    <section id="hero" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden pt-20">
+        <!-- Three.js animated vortex rings canvas -->
+        <div id="hero-vortex-bg" class="absolute inset-0 z-0 pointer-events-none"></div>
+        <!-- Soft radial vignette -->
+        <div class="absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,rgba(4,5,12,0.18)_0%,rgba(4,5,12,0.88)_72%,#04050c_100%)] pointer-events-none"></div>
+
+        <div class="relative z-20 max-w-4xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-violet-400/30 bg-violet-500/10 text-xs font-semibold text-violet-200 mb-6">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                10-Minute Phonetic &amp; Phonological Exploration
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] mb-6">
+                <span class="text-white">English Vowels:</span><br>
+                <span class="glow-text">A Journey Across Accents</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+                Before looking at the English vowel system, remember that vowels are speech sounds produced without significant obstruction of airflow. However, their pronunciation is not identical across all English accents. Explore the main vowel categories and see how they are articulated in 3D.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#s1" class="px-7 py-3.5 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 shadow-[0_0_28px_rgba(124,58,237,0.5)] hover:scale-105 transition">
+                    Start the Presentation
+                </a>
+                <a href="#s3" class="px-7 py-3.5 rounded-full font-semibold text-sm text-slate-200 border border-white/15 bg-white/5 hover:bg-white/10 transition">
+                    Jump to Corner Vowels
+                </a>
+            </div>
+            <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-xs text-slate-300">
+                <div class="vortex-card rounded-xl py-2.5 px-3"><strong class="text-sky-300">See it</strong> · 3D Tract</div>
+                <div class="vortex-card rounded-xl py-2.5 px-3"><strong class="text-violet-300">Understand it</strong> · W-H-E-E</div>
+                <div class="vortex-card rounded-xl py-2.5 px-3"><strong class="text-fuchsia-300">Hear it</strong> · Live Audio</div>
+                <div class="vortex-card rounded-xl py-2.5 px-3"><strong class="text-emerald-300">Compare it</strong> · Accents</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Layout: Presentation Content + Fixed Persistent 3D Vocal Tract Studio -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pb-24 pt-10">
+
+        <!-- Presentation Sections -->
+        <div class="space-y-20">
+
+            <!-- Section 1 -->
+            <section id="s1" data-vowels="a,æ" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">01</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Introduction: Why Are English Vowels Different?</h2>
+                <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                    <div class="vortex-card rounded-2xl p-5">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-violet-300 mb-2">W · What is it?</div>
+                        <p class="text-sm text-slate-300 leading-relaxed">English does not have one uniform vowel system. The pronunciation of vowels varies across geographical and social varieties of English.</p>
+                    </div>
+                    <div class="vortex-card rounded-2xl p-5">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-2">Two Reference Accents</div>
+                        <ul class="text-sm text-slate-300 space-y-1.5">
+                            <li><strong class="text-white">RP:</strong> Received Pronunciation (British English).</li>
+                            <li><strong class="text-white">GA:</strong> General American English.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vortex-card rounded-2xl p-5 overflow-x-auto">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-300">E · Listen &amp; Compare</span>
+                        <span class="text-[11px] text-slate-400">Click speaker to hear RP vs GA</span>
+                    </div>
+                    <table class="w-full text-sm text-left">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400 text-xs uppercase">
+                                <th class="py-2.5 pr-4">Word</th>
+                                <th class="py-2.5 pr-4">RP</th>
+                                <th class="py-2.5 pr-4">GA</th>
+                                <th class="py-2.5 text-right">Audio</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-3 pr-4 font-semibold text-white">car</td>
+                                <td class="py-3 pr-4 font-mono text-sky-300">/kɑː/</td>
+                                <td class="py-3 pr-4 font-mono text-violet-300">/kɑr/</td>
+                                <td class="py-3 text-right">
+                                    <button onclick="speakWord('car', 'en-GB')" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-200 text-xs mr-1">RP</button>
+                                    <button onclick="speakWord('car', 'en-US')" class="px-2.5 py-1 rounded-lg bg-violet-500/15 hover:bg-violet-500/30 text-violet-200 text-xs">GA</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-3 pr-4 font-semibold text-white">bath</td>
+                                <td class="py-3 pr-4 font-mono text-sky-300">/bɑːθ/</td>
+                                <td class="py-3 pr-4 font-mono text-violet-300">/bæθ/</td>
+                                <td class="py-3 text-right">
+                                    <button onclick="speakWord('bath', 'en-GB')" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-200 text-xs mr-1">RP</button>
+                                    <button onclick="speakWord('bath', 'en-US')" class="px-2.5 py-1 rounded-lg bg-violet-500/15 hover:bg-violet-500/30 text-violet-200 text-xs">GA</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="py-3 pr-4 font-semibold text-white">dance</td>
+                                <td class="py-3 pr-4 font-mono text-sky-300">/dɑːns/</td>
+                                <td class="py-3 pr-4 font-mono text-violet-300">/dæns/</td>
+                                <td class="py-3 text-right">
+                                    <button onclick="speakWord('dance', 'en-GB')" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-200 text-xs mr-1">RP</button>
+                                    <button onclick="speakWord('dance', 'en-US')" class="px-2.5 py-1 rounded-lg bg-violet-500/15 hover:bg-violet-500/30 text-violet-200 text-xs">GA</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-[11px] text-slate-400 mt-3">Illustrative traditional pronunciations; actual realizations vary between speakers. Key idea: the same English word can contain different vowel sounds depending on the accent.</p>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section id="s2" data-vowels="ɝ,ɜ" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">02</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Variation in English: A World of Accents</h2>
+                <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                    <div class="vortex-card rounded-2xl p-5">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-3">British Isles</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">RP</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">Scottish</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">Northern English</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">Cockney</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">Irish English</span>
+                        </div>
+                    </div>
+                    <div class="vortex-card rounded-2xl p-5">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-violet-300 mb-3">Other Varieties</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">General American</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">Australian</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">New Zealand</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200">South African</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vortex-card rounded-2xl p-5 grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-300 mb-2">H · Rhoticity</div>
+                        <p class="text-sm text-slate-300 mb-1.5"><strong class="text-white">Rhotic accents:</strong> pronounce /r/ in words such as <em>car</em> and <em>bird</em>.</p>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Non-rhotic accents:</strong> generally do not pronounce /r/ unless it comes before a vowel.</p>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-2">E · Related Phenomena</div>
+                        <p class="text-sm text-slate-300 mb-1.5"><strong class="text-white">Linking /r/:</strong> <em>far away</em></p>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Intrusive /r/:</strong> <em>law and order</em></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section id="s3" data-vowels="i,æ,a,u" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">03</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">The Four Corner Vowels</h2>
+                <p class="text-sm text-slate-300 mb-5">These four vowels represent the extreme positions in the vowel space. Click any card to inspect its exact posture in the 3D vocal tract.</p>
+                <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                    <button onclick="selectVowel('i'); speakWord('heat')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4 group">
+                        <span class="text-4xl font-bold text-sky-300 w-12 text-center">[i]</span>
+                        <div>
+                            <div class="text-white font-semibold group-hover:text-sky-300 transition">heat</div>
+                            <div class="text-xs text-slate-400">High, front, unrounded</div>
+                        </div>
+                    </button>
+                    <button onclick="selectVowel('æ'); speakWord('hat')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4 group">
+                        <span class="text-4xl font-bold text-violet-300 w-12 text-center">[æ]</span>
+                        <div>
+                            <div class="text-white font-semibold group-hover:text-violet-300 transition">hat</div>
+                            <div class="text-xs text-slate-400">Low, front, unrounded</div>
+                        </div>
+                    </button>
+                    <button onclick="selectVowel('a'); speakWord('father')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4 group">
+                        <span class="text-4xl font-bold text-fuchsia-300 w-12 text-center">[a]</span>
+                        <div>
+                            <div class="text-white font-semibold group-hover:text-fuchsia-300 transition">father</div>
+                            <div class="text-xs text-slate-400">Low, back/central, unrounded</div>
+                        </div>
+                    </button>
+                    <button onclick="selectVowel('u'); speakWord('hoot')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4 group">
+                        <span class="text-4xl font-bold text-cyan-300 w-12 text-center">[u]</span>
+                        <div>
+                            <div class="text-white font-semibold group-hover:text-cyan-300 transition">hoot</div>
+                            <div class="text-xs text-slate-400">High, back, rounded</div>
+                        </div>
+                    </button>
+                </div>
+                <div class="vortex-card rounded-2xl p-4 text-xs text-slate-300 flex flex-wrap gap-x-6 gap-y-2">
+                    <span><strong class="text-white">Height:</strong> high ↔ low</span>
+                    <span><strong class="text-white">Position:</strong> front ↔ back</span>
+                    <span><strong class="text-white">Lip shape:</strong> rounded ↔ unrounded</span>
+                    <span class="text-slate-400 w-full mt-1">Accent variation: The vowel in <em>hat</em> differs considerably across RP, GA, Yorkshire, and Southern Hemisphere English.</span>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section id="s4" data-vowels="e,ɛ,o,ɔ" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">04</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Intermediate Primary Vowels</h2>
+                <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                    <button onclick="selectVowel('e'); speakWord('late')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-sky-300 w-12 text-center">[e]</span>
+                        <div>
+                            <div class="text-white font-semibold">late <span class="text-xs text-slate-400 font-normal">(Scottish)</span></div>
+                            <div class="text-xs text-slate-400">Mid-high front</div>
+                        </div>
+                    </button>
+                    <button onclick="selectVowel('ɛ'); speakWord('let')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-violet-300 w-12 text-center">[ɛ]</span>
+                        <div>
+                            <div class="text-white font-semibold">let</div>
+                            <div class="text-xs text-slate-400">Mid-low front</div>
+                        </div>
+                    </button>
+                    <button onclick="selectVowel('o'); speakWord('coat')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-fuchsia-300 w-12 text-center">[o]</span>
+                        <div>
+                            <div class="text-white font-semibold">coat <span class="text-xs text-slate-400 font-normal">(Scottish)</span></div>
+                            <div class="text-xs text-slate-400">Mid-high back</div>
+                        </div>
+                    </button>
+                    <button onclick="selectVowel('ɔ'); speakWord('caught')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-cyan-300 w-12 text-center">[ɔ]</span>
+                        <div>
+                            <div class="text-white font-semibold">caught</div>
+                            <div class="text-xs text-slate-400">Mid-low back</div>
+                        </div>
+                    </button>
+                </div>
+                <div class="vortex-card rounded-2xl p-5 text-sm text-slate-300 space-y-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">E · Accent Variation</div>
+                    <p>• Scottish English often preserves relatively pure vowels in <em>late</em> and <em>coat</em>.</p>
+                    <p>• RP and GA commonly use diphthongal realizations in these words.</p>
+                    <p>• The vowel in <em>caught</em> differs across accents, particularly in rounding and height.</p>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section id="s5" data-vowels="ɪ,ʊ,ɒ,ʌ" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">05</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">More Lax Vowels</h2>
+                <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                    <button onclick="selectVowel('ɪ'); speakWord('hit')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-sky-300 w-12 text-center">[ɪ]</span>
+                        <div><div class="text-white font-semibold">hit</div><div class="text-xs text-slate-400">vs. heat [iː]</div></div>
+                    </button>
+                    <button onclick="selectVowel('ʊ'); speakWord('hood')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-violet-300 w-12 text-center">[ʊ]</span>
+                        <div><div class="text-white font-semibold">hood</div><div class="text-xs text-slate-400">vs. food [uː]</div></div>
+                    </button>
+                    <button onclick="selectVowel('ɒ'); speakWord('cot', 'en-GB')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-fuchsia-300 w-12 text-center">[ɒ]</span>
+                        <div><div class="text-white font-semibold">cot <span class="text-xs text-slate-400 font-normal">(RP)</span></div><div class="text-xs text-slate-400">Accent-dependent</div></div>
+                    </button>
+                    <button onclick="selectVowel('ʌ'); speakWord('hut')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-cyan-300 w-12 text-center">[ʌ]</span>
+                        <div><div class="text-white font-semibold">hut</div><div class="text-xs text-slate-400">[ʌ] / [ɐ] accent-dependent</div></div>
+                    </button>
+                </div>
+                <div class="vortex-card rounded-2xl p-5 text-sm text-slate-300 grid sm:grid-cols-2 gap-4">
+                    <div><strong class="text-white">Tense vowels:</strong> produced with greater articulatory tension.</div>
+                    <div><strong class="text-white">Lax vowels:</strong> more relaxed and often more centralized.</div>
+                </div>
+            </section>
+
+            <!-- Section 6 -->
+            <section id="s6" data-vowels="ə,ɐ,ɜ,ɝ" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">06</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Central Vowels</h2>
+                <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                    <button onclick="selectVowel('ə'); speakWord('about')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-sky-300 w-12 text-center">[ə]</span>
+                        <div><div class="text-white font-semibold">about</div><div class="text-xs text-slate-400">Schwa · unstressed reduction</div></div>
+                    </button>
+                    <button onclick="selectVowel('ɐ'); speakWord('hut', 'en-GB')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-violet-300 w-12 text-center">[ɐ]</span>
+                        <div><div class="text-white font-semibold">hut <span class="text-xs text-slate-400 font-normal">(modern RP)</span></div><div class="text-xs text-slate-400">Raised central vowel</div></div>
+                    </button>
+                    <button onclick="selectVowel('ɜ'); speakWord('bird', 'en-GB')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-fuchsia-300 w-12 text-center">[ɜː]</span>
+                        <div><div class="text-white font-semibold">bird <span class="text-xs text-slate-400 font-normal">(RP)</span></div><div class="text-xs text-slate-400">Mid central vowel</div></div>
+                    </button>
+                    <button onclick="selectVowel('ɝ'); speakWord('bird', 'en-US')" class="text-left vortex-card rounded-2xl p-5 flex items-center gap-4">
+                        <span class="text-4xl font-bold text-cyan-300 w-12 text-center">[ɝ]</span>
+                        <div><div class="text-white font-semibold">bird <span class="text-xs text-slate-400 font-normal">(GA)</span></div><div class="text-xs text-slate-400">R-coloured vowel</div></div>
+                    </button>
+                </div>
+                <div class="vortex-card rounded-2xl p-5 text-sm text-slate-300">
+                    <strong class="text-white">R-coloured vowels:</strong> In rhotic accents such as GA, a central vowel may carry an /r/-like quality produced with tongue bunching or retroflexion.
+                </div>
+            </section>
+
+            <!-- Section 7 -->
+            <section id="s7" data-vowels="e,ɪ,o,ʊ" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">07</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Homogeneous Diphthongs</h2>
+                <p class="text-sm text-slate-300 mb-5">A diphthong glides from one vowel quality to another within the same syllable. Homogeneous diphthongs keep their two phases close in articulatory position and share the same lip gesture.</p>
+                <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                    <button onclick="playGlide('e', 'ɪ', 'face')" class="text-left vortex-card rounded-2xl p-6 group">
+                        <div class="text-3xl font-bold text-sky-300 mb-2">[eɪ] <span class="text-sm text-slate-400 font-normal">→ glide</span></div>
+                        <div class="text-white font-semibold">late · face</div>
+                        <div class="text-xs text-slate-400 mt-1">Movement toward a higher front position.</div>
+                    </button>
+                    <button onclick="playGlide('o', 'ʊ', 'goat')" class="text-left vortex-card rounded-2xl p-6 group">
+                        <div class="text-3xl font-bold text-violet-300 mb-2">[oʊ] <span class="text-sm text-slate-400 font-normal">→ glide</span></div>
+                        <div class="text-white font-semibold">coat · goat</div>
+                        <div class="text-xs text-slate-400 mt-1">Movement toward a higher back position.</div>
+                    </button>
+                </div>
+                <div class="vortex-card rounded-2xl p-5 text-sm text-slate-300 space-y-1.5">
+                    <p>• Scottish and Yorkshire English may have monophthongal realizations.</p>
+                    <p>• Long [iː] and [uː] remain distinct from [eɪ] and [oʊ], though they can diphthongize in accents such as Australian English and Cockney.</p>
+                </div>
+            </section>
+
+            <!-- Section 8 -->
+            <section id="s8" data-vowels="a,ɪ,ʊ,ɔ" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">08</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Heterogeneous Diphthongs</h2>
+                <div class="grid sm:grid-cols-3 gap-4 mb-5">
+                    <button onclick="playGlide('a', 'ɪ', 'price')" class="text-left vortex-card rounded-2xl p-5">
+                        <div class="text-3xl font-bold text-sky-300 mb-1">[aɪ]</div>
+                        <div class="text-white font-semibold text-sm">buy · price</div>
+                        <div class="text-[11px] text-slate-400 mt-1">[a] → [ɪ]</div>
+                    </button>
+                    <button onclick="playGlide('a', 'ʊ', 'mouth')" class="text-left vortex-card rounded-2xl p-5">
+                        <div class="text-3xl font-bold text-violet-300 mb-1">[aʊ]</div>
+                        <div class="text-white font-semibold text-sm">how · mouth</div>
+                        <div class="text-[11px] text-slate-400 mt-1">[a] → [ʊ]</div>
+                    </button>
+                    <button onclick="playGlide('ɔ', 'ɪ', 'choice')" class="text-left vortex-card rounded-2xl p-5">
+                        <div class="text-3xl font-bold text-fuchsia-300 mb-1">[ɔɪ]</div>
+                        <div class="text-white font-semibold text-sm">boy · choice</div>
+                        <div class="text-[11px] text-slate-400 mt-1">[ɔ] → [ɪ]</div>
+                    </button>
+                </div>
+                <div class="vortex-card rounded-2xl p-5 text-sm text-slate-300">
+                    <strong class="text-white">Canadian Raising:</strong> In Canadian English, the first element of [aɪ] and [aʊ] may be raised before voiceless consonants (e.g., <em>write</em> vs. <em>ride</em>).
+                </div>
+            </section>
+
+            <!-- Section 9 -->
+            <section id="s9" data-vowels="ɪ,ə,ɛ,ʊ,ɔ" class="presentation-section scroll-mt-24 reveal">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="font-mono text-xs font-bold text-cyan-400 tracking-widest">09</span>
+                    <span class="h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Centring Diphthongs <span class="text-base font-medium text-slate-400">(Traditional RP)</span></h2>
+                <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                    <button onclick="playGlide('ɪ', 'ə', 'near', 'en-GB')" class="text-left vortex-card rounded-2xl p-5 flex items-center justify-between">
+                        <div><div class="text-2xl font-bold text-sky-300">[ɪə]</div><div class="text-xs text-slate-400">pier / near</div></div>
+                        <span class="text-xs text-slate-500">RP</span>
+                    </button>
+                    <button onclick="playGlide('ɛ', 'ə', 'square', 'en-GB')" class="text-left vortex-card rounded-2xl p-5 flex items-center justify-between">
+                        <div><div class="text-2xl font-bold text-violet-300">[eə]</div><div class="text-xs text-slate-400">dare / square</div></div>
+                        <span class="text-xs text-slate-500">RP</span>
+                    </button>
+                    <button onclick="playGlide('ʊ', 'ə', 'cure', 'en-GB')" class="text-left vortex-card rounded-2xl p-5 flex items-center justify-between">
+                        <div><div class="text-2xl font-bold text-fuchsia-300">[ʊə]</div><div class="text-xs text-slate-400">poor / cure</div></div>
+                        <span class="text-xs text-slate-500">RP</span>
+                    </button>
+                    <button onclick="playGlide('ɔ', 'ə', 'door', 'en-GB')" class="text-left vortex-card rounded-2xl p-5 flex items-center justify-between">
+                        <div><div class="text-2xl font-bold text-cyan-300">[ɔə]</div><div class="text-xs text-slate-400">door</div></div>
+                        <span class="text-xs text-slate-500">Traditional RP</span>
+                    </button>
+                </div>
+                <div class="vortex-card rounded-2xl p-5 text-sm text-slate-300 space-y-1.5">
+                    <p><strong class="text-white">Historical development:</strong> historical /r/ influenced the preceding vowel, triggering diphthongization and laxing before disappearing in non-rhotic accents.</p>
+                    <p><strong class="text-white">Contemporary RP:</strong> several traditional centring diphthongs are increasingly realized as long monophthongs (e.g., <em>door</em>).</p>
+                </div>
+            </section>
+
+            <!-- Conclusion -->
+            <section id="conclusion" data-vowels="i,u,a,æ,ə" class="presentation-section scroll-mt-24 reveal">
+                <div class="vortex-card rounded-3xl p-8 border-violet-500/30">
+                    <div class="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-2">Conclusion</div>
+                    <h2 class="text-3xl font-extrabold text-white mb-4">One Language, Many Vowel Systems</h2>
+                    <ul class="text-sm text-slate-300 space-y-2 mb-6">
+                        <li>• Vowel quality differs across English accents.</li>
+                        <li>• Monophthongs and diphthongs have distinct articulatory trajectories.</li>
+                        <li>• Historical developments and ongoing sound changes shape modern pronunciation.</li>
+                    </ul>
+                    <div class="border-t border-white/10 pt-5 text-xs text-slate-400 space-y-1.5">
+                        <div class="font-semibold text-slate-200 uppercase tracking-wider mb-1">References</div>
+                        <p>Roca, I., &amp; Johnson, W. (1999). <em>A Course in Phonology</em>. Blackwell Publishers. Chapter 7: “The Vowels of English,” pp. 169–202.</p>
+                        <p>Wells, J. C. (1982). <em>Accents of English</em>. Cambridge University Press.</p>
+                        <p>Roach, P. (1991). <em>English Phonetics and Phonology</em>. Cambridge University Press.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- FIXED PERSISTENT 3D Vocal Tract & Vocal Cords Studio (stays pinned on desktop) -->
+        <aside id="persistent-3d-dock" class="space-y-4 mt-12 lg:mt-0">
+
+            <!-- Active Vowel Header Card -->
+            <div class="vortex-card rounded-2xl p-4 flex items-center gap-4">
+                <div id="active-ipa" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600/30 to-cyan-500/20 border border-violet-400/30 flex items-center justify-center text-4xl font-bold text-white shrink-0">i</div>
+                <div class="min-w-0 flex-1">
+                    <div id="active-name" class="font-bold text-white text-sm truncate">High Front Unrounded</div>
+                    <div id="active-example" class="text-xs text-sky-300 mt-0.5">Example: <strong>heat</strong></div>
+                    <div id="active-metrics" class="text-[11px] text-slate-400 mt-0.5">Lips: Spread · Vocal Folds Vibrating</div>
+                </div>
+                <button onclick="playCurrentVowel()" class="p-3 rounded-xl bg-white/5 hover:bg-violet-500/25 text-sky-300 border border-white/10 transition shrink-0" title="Hear example word">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+            </div>
+
+            <!-- Live Section-Sync Context Banner -->
+            <div class="rounded-xl bg-violet-500/10 border border-violet-400/25 px-3.5 py-2.5 flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-sky-400 mt-1.5 shrink-0 animate-pulse"></span>
+                <div class="text-[11px] leading-snug">
+                    <div id="sync-section-title" class="font-bold text-white">Auto-Sync Active · Section 1</div>
+                    <div id="sync-section-desc" class="text-slate-300 mt-0.5">Scroll through the presentation to see the 3D vocal tract articulate each concept live.</div>
+                </div>
+            </div>
+
+            <!-- 3D Vocal Cords & Tract Viewport -->
+            <div class="vortex-card rounded-2xl p-3 flex flex-col">
+                <div class="flex items-center justify-between mb-2 px-1 gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">3D Vocal Cords &amp; Tract</span>
+                    <div class="flex gap-1">
+                        <button onclick="setCameraView('side')" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-sky-500/25 text-[10px] text-slate-300 transition">Side</button>
+                        <button onclick="setCameraView('threequarter')" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-sky-500/25 text-[10px] text-slate-300 transition">3/4</button>
+                        <button onclick="setCameraView('front')" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-sky-500/25 text-[10px] text-slate-300 transition">Front</button>
+                        <button onclick="setCameraView('glottis')" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-violet-500/25 text-[10px] text-violet-200 transition">Cords</button>
+                    </div>
+                </div>
+                <div id="vocal-tract-container" class="w-full h-60 rounded-xl bg-obsidian-900 border border-white/10 relative overflow-hidden"></div>
+                <div class="flex items-center justify-between text-[10px] text-slate-400 mt-2 px-1">
+                    <span>Drag to rotate · Live Scroll Sync</span>
+                    <span class="text-violet-300 font-semibold">Airflow + Folds</span>
+                </div>
+            </div>
+
+            <!-- Live Articulatory Dimension Meters -->
+            <div class="vortex-card rounded-2xl p-3.5 grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-lg bg-obsidian-900/80 border border-white/5 p-2">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-400">Height</div>
+                    <div id="dim-height" class="text-xs font-bold text-sky-300 mt-0.5">High</div>
+                </div>
+                <div class="rounded-lg bg-obsidian-900/80 border border-white/5 p-2">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-400">Position</div>
+                    <div id="dim-backness" class="text-xs font-bold text-violet-300 mt-0.5">Front</div>
+                </div>
+                <div class="rounded-lg bg-obsidian-900/80 border border-white/5 p-2">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-400">Lips</div>
+                    <div id="dim-lips" class="text-xs font-bold text-fuchsia-300 mt-0.5">Spread</div>
+                </div>
+            </div>
+
+            <!-- Interactive IPA Vowel Trapezoid -->
+            <div class="vortex-card rounded-2xl p-4">
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400 mb-2">
+                    <span>Front</span>
+                    <span>Central</span>
+                    <span>Back</span>
+                </div>
+                <div id="ipa-chart" class="relative w-full h-44 rounded-xl bg-obsidian-900/90 border border-white/5">
+                    <!-- SVG trapezoid lines -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <polygon points="8,10 92,10 92,90 28,90" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="0.6" />
+                        <line x1="15" y1="36" x2="92" y2="36" stroke="rgba(148,163,184,0.16)" stroke-width="0.5" stroke-dasharray="2,2" />
+                        <line x1="22" y1="63" x2="92" y2="63" stroke="rgba(148,163,184,0.16)" stroke-width="0.5" stroke-dasharray="2,2" />
+                        <line x1="50" y1="10" x2="60" y2="90" stroke="rgba(148,163,184,0.14)" stroke-width="0.5" />
+                    </svg>
+                </div>
+                <div class="text-[10px] text-slate-400 mt-2 text-center">Click any IPA symbol to animate the 3D tongue &amp; vocal cords</div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        /* =========================================================
+           1. VOWEL DATA & SECTION SYNC MAP
+           ========================================================= */
+        const VOWELS = {
+            'i': { ipa: 'i', name: 'High Front Unrounded', ex: 'heat', lips: 'Spread', h: 0.9, f: 0.9, r: 0.0, pitch: 1.15, x: 10, y: 12 },
+            'ɪ': { ipa: 'ɪ', name: 'Near-High Front Lax', ex: 'hit', lips: 'Spread', h: 0.65, f: 0.6, r: 0.0, pitch: 1.05, x: 24, y: 24 },
+            'e': { ipa: 'e', name: 'Mid-High Front', ex: 'late (Scottish)', lips: 'Spread', h: 0.35, f: 0.75, r: 0.0, pitch: 1.0, x: 16, y: 36 },
+            'ɛ': { ipa: 'ɛ', name: 'Mid-Low Front', ex: 'let', lips: 'Neutral', h: -0.05, f: 0.65, r: 0.0, pitch: 0.96, x: 21, y: 60 },
+            'æ': { ipa: 'æ', name: 'Low Front Unrounded', ex: 'hat', lips: 'Neutral', h: -0.65, f: 0.6, r: 0.0, pitch: 0.9, x: 28, y: 80 },
+            'ə': { ipa: 'ə', name: 'Mid Central (Schwa)', ex: 'about', lips: 'Neutral', h: 0.05, f: 0.0, r: 0.0, pitch: 0.95, x: 54, y: 48 },
+            'ɜ': { ipa: 'ɜː', name: 'Mid Central (RP)', ex: 'bird (RP)', lips: 'Neutral', h: -0.05, f: 0.0, r: 0.0, pitch: 0.92, x: 56, y: 58 },
+            'ɝ': { ipa: 'ɝ', name: 'R-Coloured Central (GA)', ex: 'bird (GA)', lips: 'Neutral', h: 0.15, f: -0.1, r: 0.25, pitch: 0.88, x: 46, y: 50 },
+            'ɐ': { ipa: 'ɐ', name: 'Near-Low Central', ex: 'hut (modern RP)', lips: 'Neutral', h: -0.45, f: 0.0, r: 0.0, pitch: 0.92, x: 58, y: 74 },
+            'ʌ': { ipa: 'ʌ', name: 'Mid-Low Back Unrounded', ex: 'hut', lips: 'Neutral', h: -0.25, f: -0.35, r: 0.0, pitch: 0.9, x: 70, y: 64 },
+            'a': { ipa: 'a', name: 'Low Back/Central', ex: 'father', lips: 'Neutral', h: -0.85, f: -0.35, r: 0.0, pitch: 0.86, x: 50, y: 88 },
+            'ɒ': { ipa: 'ɒ', name: 'Low Back Rounded (RP)', ex: 'cot (RP)', lips: 'Rounded', h: -0.75, f: -0.8, r: 0.6, pitch: 0.84, x: 88, y: 85 },
+            'ɔ': { ipa: 'ɔ', name: 'Mid-Low Back Rounded', ex: 'caught', lips: 'Rounded', h: -0.15, f: -0.8, r: 0.75, pitch: 0.86, x: 89, y: 60 },
+            'o': { ipa: 'o', name: 'Mid-High Back Rounded', ex: 'coat (Scottish)', lips: 'Rounded', h: 0.35, f: -0.8, r: 0.85, pitch: 0.88, x: 89, y: 36 },
+            'ʊ': { ipa: 'ʊ', name: 'Near-High Back Lax', ex: 'hood', lips: 'Rounded', h: 0.6, f: -0.55, r: 0.65, pitch: 0.9, x: 76, y: 24 },
+            'u': { ipa: 'u', name: 'High Back Rounded', ex: 'hoot', lips: 'Rounded', h: 0.9, f: -0.9, r: 1.0, pitch: 0.85, x: 90, y: 12 }
+        };
+
+        const SECTION_SYNC_MAP = {
+            's1': { vowel: 'a',  title: '01 · Reference Accent Contrast', desc: 'Comparing RP /ɑː/ vs. GA /æ/ in bath & dance. Watch tongue height drop.' },
+            's2': { vowel: 'ɝ',  title: '02 · Rhoticity & World Accents', desc: 'R-coloured central vowel [ɝ] showing retroflex/bunched tongue articulation.' },
+            's3': { vowel: 'i',  title: '03 · Four Corner Vowels',        desc: 'Extreme tongue position [i] — highest, frontmost vowel in the tract.' },
+            's4': { vowel: 'e',  title: '04 · Intermediate Primary',      desc: 'Mid-high front [e] as preserved in Scottish English late.' },
+            's5': { vowel: 'ɪ',  title: '05 · Lax vs. Tense Vowels',      desc: 'Lax [ɪ] is slightly lower and more centralized than tense [iː].' },
+            's6': { vowel: 'ə',  title: '06 · Central Vowels (Schwa)',    desc: 'Relaxed neutral tongue posture [ə] in unstressed syllables.' },
+            's7': { vowel: 'o',  title: '07 · Homogeneous Diphthongs',    desc: 'Close glide phase from mid-high back [o] toward [ʊ] with lip rounding.' },
+            's8': { vowel: 'ɔ',  title: '08 · Heterogeneous Diphthongs',  desc: 'Wide articulatory transition across the vowel space (e.g., [ɔɪ], [aɪ]).' },
+            's9': { vowel: 'ʊ',  title: '09 · Centring Diphthongs (RP)',  desc: 'Gliding from peripheral quality toward central schwa [ə].' },
+            'conclusion': { vowel: 'u', title: 'Conclusion · Full Vowel Space', desc: 'High back rounded [u] — maximum lip protrusion and back elevation.' }
+        };
+
+        let currentVowelKey = 'i';
+        let targetState = { h: 0.9, f: 0.9, r: 0.0, pitch: 1.15 };
+        let currentState = { h: 0.9, f: 0.9, r: 0.0, pitch: 1.15 };
+        let camTarget = { x: 0, y: 0.2, z: 6.2 };
+
+        /* =========================================================
+           2. BUILD INTERACTIVE IPA CHART
+           ========================================================= */
+        function buildIPAChart() {
+            const chart = document.getElementById('ipa-chart');
+            if (!chart) return;
+            Object.keys(VOWELS).forEach(key => {
+                const v = VOWELS[key];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.ipa = key;
+                btn.textContent = v.ipa;
+                btn.className = 'vowel-dot absolute w-7 h-7 rounded-full bg-obsidian-800 border border-slate-500/50 text-xs font-bold text-slate-200 flex items-center justify-center';
+                btn.style.left = v.x + '%';
+                btn.style.top = v.y + '%';
+                btn.style.transform = 'translate(-50%, -50%)';
+                btn.title = `${v.name} — ${v.ex}`;
+                btn.addEventListener('click', () => {
+                    selectVowel(key);
+                    speakWord(v.ex.split(' ')[0]);
+                });
+                chart.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           3. SELECTION, AUDIO & DIPHTHONG GLIDES
+           ========================================================= */
+        function selectVowel(key) {
+            const v = VOWELS[key];
+            if (!v) return;
+            currentVowelKey = key;
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setText('active-ipa', v.ipa);
+            setText('active-name', v.name);
+            const exEl = document.getElementById('active-example');
+            if (exEl) exEl.innerHTML = `Example: <strong>${v.ex}</strong>`;
+            setText('active-metrics', `Lips: ${v.lips} · Vocal Folds Vibrating`);
+
+            const hLabel = v.h > 0.55 ? 'High' : v.h > -0.15 ? 'Mid' : 'Low';
+            const fLabel = v.f > 0.35 ? 'Front' : v.f < -0.35 ? 'Back' : 'Central';
+            setText('dim-height', hLabel);
+            setText('dim-backness', fLabel);
+            setText('dim-lips', v.lips);
+
+            targetState = { h: v.h, f: v.f, r: v.r, pitch: v.pitch };
+            document.querySelectorAll('.vowel-dot').forEach(el => {
+                el.classList.toggle('active', el.dataset.ipa === key);
+            });
+        }
+
+        function speakWord(word, forceLang) {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(word);
+                const sel = document.getElementById('accent-select');
+                u.lang = forceLang || (sel ? sel.value : 'en-US');
+                u.rate = 0.88;
+                window.speechSynthesis.speak(u);
+            } catch (e) { /* Ignore synthesis errors silently */ }
+        }
+
+        function playCurrentVowel() {
+            const v = VOWELS[currentVowelKey];
+            if (v) speakWord(v.ex.split(' ')[0]);
+        }
+
+        function playGlide(startKey, endKey, word, forceLang) {
+            selectVowel(startKey);
+            speakWord(word, forceLang);
+            setTimeout(() => selectVowel(endKey), 420);
+        }
+
+        function setCameraView(mode) {
+            if (mode === 'glottis') camTarget = { x: -1.4, y: -1.3, z: 3.2 };
+            else if (mode === 'threequarter') camTarget = { x: 2.6, y: 1.1, z: 5.0 };
+            else if (mode === 'front') camTarget = { x: 4.5, y: 0.2, z: 2.6 };
+            else camTarget = { x: 0, y: 0.2, z: 6.2 };
+        }
+
+        /* =========================================================
+           4. THREE.JS HERO VORTEX
+           ========================================================= */
+        function initHeroVortex() {
+            const container = document.getElementById('hero-vortex-bg');
+            if (!container || typeof THREE === 'undefined') return;
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
+                camera.position.set(0, 0, 12);
+
+                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                const group = new THREE.Group();
+                scene.add(group);
+
+                const colors = [0x7c3aed, 0x38bdf8, 0xc026d3, 0x4f46e5, 0x06b6d4];
+                for (let i = 0; i < 9; i++) {
+                    const geo = new THREE.TorusGeometry(4.2 + i * 0.42, 0.045 + (i % 2) * 0.03, 16, 120);
+                    const mat = new THREE.MeshBasicMaterial({
+                        color: colors[i % colors.length],
+                        transparent: true,
+                        opacity: 0.35 - i * 0.022
+                    });
+                    const ring = new THREE.Mesh(geo, mat);
+                    ring.rotation.x = 1.12 + (i * 0.04);
+                    ring.rotation.y = (i * 0.06) - 0.2;
+                    group.add(ring);
+                }
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    group.rotation.z += 0.0022;
+                    group.rotation.x = Math.sin(Date.now() * 0.0003) * 0.06;
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                window.addEventListener('resize', () => {
+                    if (!container.clientWidth) return;
+                    camera.aspect = container.clientWidth / container.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                });
+            } catch (e) { /* Gracefully skip WebGL if unavailable */ }
+        }
+
+        /* =========================================================
+           5. THREE.JS 3D VOCAL TRACT & VOCAL CORDS STUDIO
+           ========================================================= */
+        function initVocalTract() {
+            const container = document.getElementById('vocal-tract-container');
+            if (!container || typeof THREE === 'undefined') return;
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+                camera.position.set(0, 0.2, 6.2);
+
+                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                // Lighting
+                scene.add(new THREE.AmbientLight(0xc4b5fd, 0.7));
+                const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.3);
+                dirLight.position.set(3, 5, 4);
+                scene.add(dirLight);
+                const rimLight = new THREE.PointLight(0xd946ef, 1.4, 14);
+                rimLight.position.set(-3, -1, 3);
+                scene.add(rimLight);
+
+                const tractGroup = new THREE.Group();
+                scene.add(tractGroup);
+
+                // Outer translucent vocal tract shell
+                // Extruded human head profile silhouette (adapted for clear sagittal anatomy)
+                const profilePts = [
+                    [-1.2, 2.8], [0.8, 3.1], [2.2, 1.9], [2.4, 0],
+                    [1.6, -1.4], [1.5, -3.3], [0.2, -3.3], [0.3, -1.9],
+                    [-0.8, -1.3], [-1.45, -0.8], [-1.7, -0.2], [-1.65, 0.4],
+                    [-2.1, 0.55], [-2.45, 0.95], [-1.95, 1.3], [-1.85, 2.1]
+                ];
+                const headShape = new THREE.Shape();
+                profilePts.forEach((p, i) => i ? headShape.lineTo(p[0], p[1]) : headShape.moveTo(p[0], p[1]));
+                const headGeo = new THREE.ExtrudeGeometry(headShape, { depth: 2.0, bevelEnabled: false });
+                headGeo.translate(0, 0, -1.0);
+                headGeo.scale(0.62, 0.62, 0.62);
+                const headFill = new THREE.Mesh(headGeo, new THREE.MeshBasicMaterial({
+                    color: 0x38bdf8, transparent: true, opacity: 0.06, depthWrite: false
+                }));
+                const headEdges = new THREE.LineSegments(
+                    new THREE.EdgesGeometry(headGeo),
+                    new THREE.LineBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.42 })
+                );
+                tractGroup.add(headFill, headEdges);
+
+                // Hard & soft palate + pharyngeal wall contour ribs
+                [-0.36, 0, 0.36].forEach(z => {
+                    const palateCurve = new THREE.CatmullRomCurve3([
+                        new THREE.Vector3(-0.96, 0.22, z),
+                        new THREE.Vector3(-0.62, 0.37, z),
+                        new THREE.Vector3(-0.12, 0.43, z),
+                        new THREE.Vector3(0.43, 0.34, z),
+                        new THREE.Vector3(0.71, 0.0, z),
+                        new THREE.Vector3(0.77, -0.74, z)
+                    ]);
+                    const palateGeo = new THREE.TubeGeometry(palateCurve, 28, 0.022, 6, false);
+                    const palateMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.55 });
+                    tractGroup.add(new THREE.Mesh(palateGeo, palateMat));
+                });
+
+                // Vertex-deformed Articulating Tongue Body (Gaussian arch)
+                const tongueGeo = new THREE.SphereGeometry(0.62, 32, 20);
+                const tongueBase = tongueGeo.attributes.position.array.slice();
+                const tongueMat = new THREE.MeshStandardMaterial({
+                    color: 0xa855f7,
+                    emissive: 0x4c1d95,
+                    emissiveIntensity: 0.45,
+                    roughness: 0.32
+                });
+                const tongue = new THREE.Mesh(tongueGeo, tongueMat);
+                tractGroup.add(tongue);
+
+                // Articulating Lips Ring (rounding / spreading) positioned at profile mouth
+                const lipGeo = new THREE.TorusGeometry(0.22, 0.06, 14, 28);
+                const lipMat = new THREE.MeshStandardMaterial({
+                    color: 0xf472b6,
+                    emissive: 0x831843,
+                    emissiveIntensity: 0.4,
+                    roughness: 0.3
+                });
+                const lips = new THREE.Mesh(lipGeo, lipMat);
+                lips.position.set(-1.1, -0.11, 0);
+                lips.rotation.y = Math.PI / 2;
+                tractGroup.add(lips);
+
+                // Vocal Cords (Glottal folds at larynx)
+                const foldMat = new THREE.MeshStandardMaterial({
+                    color: 0x38bdf8,
+                    emissive: 0x0284c7,
+                    emissiveIntensity: 0.75,
+                    roughness: 0.25
+                });
+                const foldGeo = new THREE.BoxGeometry(0.38, 0.06, 0.16);
+                const foldLeft = new THREE.Mesh(foldGeo, foldMat);
+                const foldRight = new THREE.Mesh(foldGeo, foldMat);
+                foldLeft.position.set(0.55, -1.05, 0.11);
+                foldRight.position.set(0.55, -1.05, -0.11);
+                tractGroup.add(foldLeft, foldRight);
+
+                // Acoustic Airflow Particles rising from vocal cords through mouth
+                const pCount = 26;
+                const pPositions = new Float32Array(pCount * 3);
+                const pProgress = [];
+                for (let i = 0; i < pCount; i++) {
+                    pProgress.push(Math.random());
+                }
+                const pGeo = new THREE.BufferGeometry();
+                pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+                const pMat = new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.065, transparent: true, opacity: 0.85 });
+                const airflow = new THREE.Points(pGeo, pMat);
+                tractGroup.add(airflow);
+
+                // Helper to deform tongue vertices smoothly with a Gaussian arch
+                function deformTongue(hNorm, fNorm, rNorm) {
+                    const pos = tongueGeo.attributes.position;
+                    // fNorm: +1 (front, left/-x) to -1 (back, right/+x)
+                    const peakX = -0.12 - fNorm * 0.48;
+                    const heightFactor = (hNorm + 1) * 0.5; // 0 (low) to 1 (high)
+                    for (let i = 0; i < pos.count; i++) {
+                        const x0 = tongueBase[i * 3];
+                        const y0 = tongueBase[i * 3 + 1];
+                        const z0 = tongueBase[i * 3 + 2];
+                        const X = -0.12 + x0 * 1.28;
+                        let Y = -0.34 + y0 * 0.38 - (1 - heightFactor) * 0.08;
+                        if (y0 > 0) {
+                            Y += heightFactor * 0.52 * Math.exp(-((X - peakX) ** 2) / 0.18) * (y0 / 0.62) * (1 - 0.35 * z0 * z0);
+                        }
+                        pos.setXYZ(i, X, Y, z0 * 0.62);
+                    }
+                    pos.needsUpdate = true;
+                    tongueGeo.computeVertexNormals();
+                    lips.scale.set(1.2 - 0.6 * rNorm, 0.72 + heightFactor * 0.35 - 0.2 * rNorm, 1);
+                    lips.position.x = -1.1 - 0.12 * rNorm;
+                }
+
+                // Drag to rotate
+                let dragging = false, prevX = 0, prevY = 0;
+                renderer.domElement.addEventListener('pointerdown', (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY; });
+                window.addEventListener('pointerup', () => { dragging = false; });
+                window.addEventListener('pointermove', (e) => {
+                    if (!dragging) return;
+                    tractGroup.rotation.y += (e.clientX - prevX) * 0.01;
+                    tractGroup.rotation.x += (e.clientY - prevY) * 0.008;
+                    prevX = e.clientX; prevY = e.clientY;
+                });
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    const t = Date.now() * 0.001;
+
+                    // Smooth interpolation toward active vowel state
+                    currentState.h += (targetState.h - currentState.h) * 0.09;
+                    currentState.f += (targetState.f - currentState.f) * 0.09;
+                    currentState.r += (targetState.r - currentState.r) * 0.09;
+                    currentState.pitch += (targetState.pitch - currentState.pitch) * 0.09;
+
+                    // Smooth camera transition
+                    camera.position.x += (camTarget.x - camera.position.x) * 0.08;
+                    camera.position.y += (camTarget.y - camera.position.y) * 0.08;
+                    camera.position.z += (camTarget.z - camera.position.z) * 0.08;
+                    camera.lookAt(0, -0.1, 0);
+
+                    // Update vertex-deformed tongue & lips
+                    deformTongue(currentState.h, currentState.f, currentState.r);
+
+                    // Vocal cords vibration (frequency scales with pitch)
+                    const vib = Math.sin(t * 28 * currentState.pitch) * 0.05;
+                    foldLeft.position.z = 0.09 + vib;
+                    foldRight.position.z = -0.09 - vib;
+
+                    // Animate airflow particles rising from glottis forward through mouth
+                    const posAttr = pGeo.getAttribute('position');
+                    for (let i = 0; i < pCount; i++) {
+                        pProgress[i] = (pProgress[i] + 0.009) % 1;
+                        const u = pProgress[i];
+                        if (u < 0.45) {
+                            const s = u / 0.45;
+                            posAttr.setXYZ(i, 0.55 + Math.sin(t * 6 + i) * 0.04, -1.05 + s * 1.15, Math.cos(t * 5 + i) * 0.04);
+                        } else {
+                            const s = (u - 0.45) / 0.55;
+                            posAttr.setXYZ(i, 0.55 - s * 1.85, 0.1 + Math.sin(s * Math.PI) * 0.25, Math.sin(t * 4 + i) * 0.04);
+                        }
+                    }
+                    posAttr.needsUpdate = true;
+
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                window.addEventListener('resize', () => {
+                    if (!container.clientWidth) return;
+                    camera.aspect = container.clientWidth / container.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                });
+            } catch (e) {
+                container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs text-slate-400">3D WebGL view unavailable in this browser.</div>';
+            }
+        }
+
+        /* =========================================================
+           6. SCROLL REVEAL & AUTO-SYNC OBSERVER
+           ========================================================= */
+        function initObservers() {
+            const revealObs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+            const navLinks = document.querySelectorAll('#top-nav a');
+            const spyObs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navLinks.forEach(l => l.classList.toggle('active', l.dataset.section === id));
+
+                        const vList = (entry.target.dataset.vowels || '').split(',').filter(Boolean);
+                        document.querySelectorAll('.vowel-dot').forEach(d => d.classList.toggle('section-highlight', vList.includes(d.dataset.ipa)));
+
+                        const sync = SECTION_SYNC_MAP[id];
+                        if (sync) {
+                            const titleEl = document.getElementById('sync-section-title');
+                            const descEl = document.getElementById('sync-section-desc');
+                            if (titleEl) titleEl.textContent = sync.title;
+                            if (descEl) descEl.textContent = sync.desc;
+                            selectVowel(sync.vowel);
+                        }
+                    }
+                });
+            }, { rootMargin: '-28% 0px -55% 0px' });
+            document.querySelectorAll('.presentation-section').forEach(s => spyObs.observe(s));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            buildIPAChart();
+            selectVowel('i');
+            initHeroVortex();
+            initVocalTract();
+            initObservers();
+        });
+    </script>
+</body>
+</html>
